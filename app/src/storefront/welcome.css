@@ -1,0 +1,212 @@
+.welcome-home {
+  --welcome-announcement: 1.8rem;
+  --welcome-nav: 4.6rem;
+}
+
+.welcome-home .announcement {
+  display: grid;
+  min-height: var(--welcome-announcement);
+  place-content: center;
+  padding-block: 0;
+}
+
+.welcome {
+  position: relative;
+  display: grid;
+  min-height: calc(100svh - var(--welcome-announcement) - var(--welcome-nav) - 1px);
+  min-height: max(33rem, calc(100svh - var(--welcome-announcement) - var(--welcome-nav) - 1px));
+  overflow: clip;
+  isolation: isolate;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.welcome-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  padding-block: clamp(1.85rem, 5svh, 3.5rem) 1rem;
+}
+
+.welcome-copy { position: relative; z-index: 1; }
+.welcome .kicker { color: var(--gold); }
+.welcome-title {
+  margin-block: .9rem 1.35rem;
+  font-size: clamp(4rem, 7.1vw, 8.65rem);
+  line-height: .94;
+}
+.welcome-title span { color: var(--gold); }
+.welcome-description {
+  max-width: 29rem;
+  color: var(--muted-light);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+}
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.45rem;
+  margin-top: 1.5rem;
+}
+.welcome-actions .text-link,
+.story-copy .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: .875rem;
+  font-weight: 800;
+}
+.welcome-actions .text-link::after,
+.story-copy .text-link::after { bottom: .48rem; }
+.welcome-photo {
+  position: absolute;
+  inset: 0 0 0 33%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000 36%);
+}
+.welcome-photo::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--ink), #10101045 22%, transparent 48%),
+    linear-gradient(90deg, #10101095, transparent 65%);
+  content: "";
+  pointer-events: none;
+}
+.welcome-photo img { display: block; width: 100%; height: 100%; }
+.welcome-photo img { object-fit: cover; object-position: 57% 0%; }
+.welcome-scroll {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.75rem;
+  color: var(--muted-light);
+  font-size: .875rem;
+  font-weight: 700;
+  transition: color var(--fast);
+}
+.welcome-scroll:hover { color: var(--gold); }
+.welcome-scroll span {
+  width: 1px;
+  height: 1.15rem;
+  background: var(--gold);
+  transform-origin: top;
+  transition: transform var(--standard) var(--ease);
+}
+.welcome-scroll:hover span { transform: scaleY(1.4); }
+
+.brand-story {
+  position: relative;
+  overflow: clip;
+  border-block: 1px solid var(--dark-line);
+  background: var(--charcoal);
+  color: var(--white);
+}
+.brand-story-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 6rem);
+  padding-block: var(--space-section);
+}
+.emblem-stage {
+  position: relative;
+  display: grid;
+  min-height: clamp(19rem, 32vw, 33rem);
+  place-items: center;
+  perspective: 950px;
+}
+.emblem-orbit {
+  position: absolute;
+  width: min(100%, 28rem);
+  aspect-ratio: 1;
+  border: 1px solid #cba66a24;
+  border-radius: 50%;
+  background: radial-gradient(circle, #cba66a1a, transparent 68%);
+}
+.emblem-object {
+  position: relative;
+  width: min(75%, 20rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, #a97e44, #52391e 76%);
+  transform-style: preserve-3d;
+}
+.emblem-edge,
+.emblem-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.emblem-edge { border: 2px solid #967442; }
+.emblem-face {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--gold);
+  background: radial-gradient(circle at 35% 18%, #30261b, #151310 65%);
+  box-shadow: inset 0 0 0 .36rem #262018, inset 0 0 0 .43rem #a7804b;
+  transform: translateZ(11px);
+  overflow: hidden;
+}
+.emblem-mark {
+  width: 75%;
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #ecd6a6, var(--gold) 55%, #977542);
+  mask: url("/miziara/emblema.webp") center / contain no-repeat;
+}
+.emblem-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(114deg, transparent 35%, #f0ca8630 49%, transparent 64%);
+  pointer-events: none;
+}
+.story-copy .kicker { color: var(--gold); }
+.story-copy h2 { margin-block: .85rem 1.25rem; font-size: clamp(3.35rem, 6.05vw, 6.75rem); line-height: .92; }
+.story-copy > p:not(.kicker) { max-width: 32rem; color: var(--muted-light); line-height: 1.65; }
+.story-copy .text-link { margin-top: .8rem; color: var(--gold); }
+
+@media (max-width: 760px) {
+  .welcome-home { --welcome-nav: 3.9rem; }
+  .welcome { min-height: calc(100svh - var(--welcome-announcement) - var(--welcome-nav) - 1px); }
+  .welcome-inner,
+  .brand-story-inner { grid-template-columns: minmax(0, 1fr); }
+  .welcome-inner {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    align-items: stretch;
+    gap: .85rem;
+    padding-block: .75rem .25rem;
+  }
+  .welcome-copy { grid-row: 2; }
+  .welcome-scroll { grid-row: 3; }
+  .welcome-photo { inset: 0; mask-image: none; }
+  .welcome-photo::after {
+    background: linear-gradient(0deg, var(--ink) 2%, #101010f5 17%, #101010b8 41%, transparent 80%);
+  }
+  .welcome-photo img { object-position: 53% 8%; }
+  .welcome-title {
+    margin-block: .55rem .7rem;
+    font-size: clamp(3.7rem, 13vw, 5.8rem);
+  }
+  .welcome-description { max-width: 24rem; }
+  .welcome-actions { margin-top: .75rem; }
+  .brand-story-inner { gap: 1.5rem; }
+  .emblem-stage { min-height: clamp(14rem, 58vw, 23rem); }
+  .emblem-orbit { width: min(83%, 22rem); }
+  .emblem-object { width: min(64%, 16rem); }
+}
+
+@media (max-width: 380px) {
+  .welcome-actions { gap: .25rem 1rem; }
+  .welcome-actions .button { padding-inline: 1rem; }
+}
+
+@media (max-width: 760px) and (max-height: 670px) {
+  .welcome-inner { grid-template-rows: minmax(8.5rem, 1fr) auto auto; }
+  .welcome-title { font-size: clamp(3.15rem, 11.5vw, 4.55rem); }
+}
