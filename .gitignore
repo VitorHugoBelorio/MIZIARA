@@ -1,0 +1,21 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+*.tsbuildinfo
+.vs/
+.vscode/
+*.user
+*.suo
+app/.env
+.env
+TestResults/
+coverage/
+/tests/
+/tests/
+
+# Documentação provisória e contexto local
+/README.md
+/CONTEXTO.local.md
+/server/Miziara.Server.Domain/README.md
+/server/Miziara.Server.Application/Repositories/README.md
