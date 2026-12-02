@@ -10,10 +10,12 @@
 .catalog-heading p { color: var(--muted-light); }
 .editorial-heading {
   position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(20rem, 34vw, 31rem);
   isolation: isolate;
   overflow: clip;
 }
-.editorial-heading--photo { display: grid; align-items: center; min-height: clamp(20rem, 34vw, 31rem); }
 .editorial-heading-copy { position: relative; }
 .editorial-heading-copy > p { max-width: 35rem; }
 .editorial-heading .editorial-title {
@@ -36,6 +38,22 @@
   inset: 0;
   background: linear-gradient(90deg, #101010c2, transparent 70%), linear-gradient(0deg, #101010a8, transparent 75%);
 }
+.editorial-heading[data-category="Fightwear"] .editorial-art img { object-position: 53% 10%; }
+.editorial-heading:is([data-category="Fitness"], [data-category="Lifestyle"]) .editorial-art {
+  inset-inline-start: auto;
+  width: min(63%, 64rem);
+  mask-image: linear-gradient(90deg, transparent, #000 46%);
+}
+.editorial-heading:is([data-category="Fitness"], [data-category="Lifestyle"]) .editorial-art::after {
+  background: linear-gradient(0deg, #101010a8, transparent 53%);
+}
+.editorial-heading[data-category="Fitness"] .editorial-art { max-width: 60rem; }
+.editorial-heading[data-category="Fitness"] .editorial-art img { object-position: 50% top; }
+.editorial-heading[data-category="Lifestyle"] .editorial-art img {
+  /* The top panel occupies 54% of the original product photo. */
+  height: 186%;
+  object-position: right top;
+}
 .editorial-all { display: inline-block; margin-top: 1rem; color: var(--gold); font-size: .875rem; font-weight: 800; }
 .catalog-results { min-height: 28rem; padding-block: clamp(1.65rem, 4vw, 3.5rem) var(--space-section); }
 .catalog-toolbar,
@@ -50,30 +68,69 @@
 .catalog-order { display: flex; align-items: center; gap: .6rem; font-size: .875rem; font-weight: 700; }
 .catalog-order select {
   min-height: 3rem;
-  padding: .5rem .85rem;
+  min-width: 9.5rem;
+  padding: .5rem .9rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--ink);
   background: var(--white);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--fast);
+}
+.catalog-order select:hover { border-color: var(--gold-ink); }
+.catalog-order-arrow { display: none; }
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .catalog-order select,
+  .catalog-order select::picker(select) { appearance: base-select; }
+
+  .catalog-order select {
+    align-items: center;
+    justify-content: center;
+    padding-inline: 2rem;
+  }
+  .catalog-order select:open { border-color: var(--gold-ink); }
+  .catalog-order select::picker-icon { display: none; }
+  .catalog-order-control { position: relative; display: grid; }
+  .catalog-order-arrow {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: .9rem;
+    margin-block: auto;
+    color: var(--gold-ink);
+    pointer-events: none;
+    transition: rotate var(--fast) var(--ease);
+  }
+  .catalog-order select:open + .catalog-order-arrow { rotate: 180deg; }
+
+  .catalog-order select::picker(select) {
+    margin-block: .35rem;
+    padding: .25rem;
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius);
+    color: var(--white);
+    background: var(--charcoal);
+    box-shadow: var(--shadow);
+  }
+
+  .catalog-order option {
+    min-height: 2.65rem;
+    padding: .55rem .65rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .catalog-order option:checked { color: var(--gold-hover); background: #cba66a24; }
+  .catalog-order option:is(:hover, :focus-visible) { color: var(--white); background: var(--dark-line); }
+  .catalog-order option:focus-visible { outline: 1px solid var(--gold); outline-offset: -1px; }
+  .catalog-order option:checked:is(:hover, :focus-visible) { color: var(--gold-hover); }
+  .catalog-order option::checkmark { order: 1; margin-inline-start: auto; }
 }
 .catalog-filters { margin-block: 1.2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); }
 .catalog-filters > p { color: var(--muted); font-size: .875rem; }
 .catalog-empty { display: grid; justify-items: start; gap: 1rem; padding-block: 2rem; }
-.store-nav-link { position: relative; padding-block: .5rem; transition: color var(--fast); }
-.store-nav-link::after {
-  content: "";
-  position: absolute;
-  bottom: .13rem;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--gold);
-  opacity: 0;
-  transition: opacity var(--fast) ease-out;
-}
-.store-nav-link:is(:hover, :focus-visible, [aria-current="page"]), .mobile-nav a[aria-current="page"] { color: var(--gold); }
-.store-nav-link:is(:hover, :focus-visible, [aria-current="page"])::after { opacity: .85; }
-.mobile-nav a[aria-current="page"] { color: var(--gold-ink); }
 
 .collections-heading { background: var(--ink); }
 .collection-index {
@@ -102,10 +159,16 @@
   ::view-transition-new(miziara-page) { animation: page-fade var(--fast) ease-out both; }
   @keyframes page-fade { from { opacity: 0; } }
 }
-@media (max-width: 1000px) { .site-header .desktop-nav { gap: clamp(.8rem, 1.75vw, 1.5rem); } }
 @media (max-width: 760px) {
   .editorial-art { inset-inline-start: 8%; }
   .editorial-art::after { background: linear-gradient(90deg, #101010eb, #10101038), linear-gradient(0deg, #101010b0, transparent); }
+  .editorial-heading:is([data-category="Fitness"], [data-category="Lifestyle"]) .editorial-art {
+    width: 100%;
+    mask-image: none;
+  }
+  .editorial-heading:is([data-category="Fitness"], [data-category="Lifestyle"]) .editorial-art::after {
+    background: linear-gradient(90deg, #101010ee, #10101097 54%, #10101030), linear-gradient(0deg, #101010a8, transparent 55%);
+  }
   .collection-index { grid-template-columns: 1fr; }
   .collection-feature--multiverso-pirata { margin-top: 0; }
 }

@@ -3,13 +3,14 @@ import "@fontsource/barlow-condensed/latin-800.css";
 import "@fontsource-variable/manrope";
 import { MotionConfig } from "motion/react";
 import { useEffect, useState, type MouseEvent } from "react";
-import { featuredProducts, products, homeUrl, navigation, readStoreLocation, type Category, type Product } from "./storefront/catalog";
+import { featuredProducts, products, homeUrl, readStoreLocation, type Category, type Product } from "./storefront/catalog";
 import { Editorial, Footer, Hero, Showcase, Wordmark } from "./storefront/StoreHome";
 import { StorePanel, type Panel } from "./storefront/StorePanel";
 import { readBag, saveBag } from "./storefront/bag";
 import { CatalogPage } from "./storefront/CatalogPage";
 import { CollectionsPage } from "./storefront/CollectionsPage";
 import { Welcome } from "./storefront/Welcome";
+import { StoreNavigation } from "./storefront/StoreNavigation";
 import { useStoreNavigation } from "./storefront/useStoreNavigation";
 import "./styles.css";
 import "./storefront/panel.css";
@@ -71,11 +72,13 @@ export default function App() {
   }
 
   function updateQuantity(id: string, increment: number) {
-    setBag((current) =>
-      current
-        .map((line) => line.id === id ? { ...line, quantity: line.quantity + increment } : line)
-        .filter((line) => line.quantity > 0),
-    );
+    setBag((current) => current.map((line) =>
+      line.id === id ? { ...line, quantity: Math.max(1, line.quantity + increment) } : line,
+    ));
+  }
+
+  function removeBagLine(id: string) {
+    setBag((current) => current.filter((line) => line.id !== id));
   }
 
   return (
@@ -89,11 +92,7 @@ export default function App() {
               <Menu size={22} strokeWidth={1.6} />
             </button>
             <a className="header-brand" href={isHome ? "#inicio" : homeUrl} aria-label="Miziara Fightwear, início"><Wordmark /></a>
-            <nav className="desktop-nav" aria-label="Navegação principal">
-              {navigation.map(({ label, href }) => (
-                <a className="store-nav-link" key={href} href={href} aria-current={currentPath === href ? "page" : undefined}>{label}</a>
-              ))}
-            </nav>
+            <StoreNavigation currentPath={currentPath} />
             <div className="header-actions">
               <button className="icon-button" type="button" aria-label="Buscar produtos" onClick={() => showPanel({ kind: "search" })}>
                 <Search size={20} strokeWidth={1.6} />
@@ -132,6 +131,7 @@ export default function App() {
         onProduct={showProduct}
         onAddToBag={addToBag}
         onQuantityChange={updateQuantity}
+        onRemoveBagLine={removeBagLine}
       />
     </MotionConfig>
   );

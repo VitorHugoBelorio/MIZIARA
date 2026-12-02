@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { useState } from "react";
 import { ProductCard } from "./StoreHome";
 import { categories, catalogUrl, collectionsUrl, homeUrl, matchesProduct, media, products, type Category, type Collection, type Product } from "./catalog";
@@ -10,9 +10,9 @@ function selectedCategory(): Category {
 }
 
 const sectionArt = {
-  Fightwear: ["ryu-editorial.webp", "Rash guards e shorts No-Gi para o tatame.", "53% 10%", "Atleta vestindo uma rash guard Ryū"],
-  Fitness: ["canelado.webp", "Conjuntos para o treino na academia.", "51% 23%", "Modelo vestindo o Conjunto Preto Canelado"],
-  Lifestyle: ["oversized-dragon.webp", "Camisetas e peças para o dia a dia fora do tatame.", "50% 20%", "Camiseta Oversized Miziara Clássica Dragon"],
+  Fightwear: ["ryu-editorial.webp", "Rash guards e shorts No-Gi para o tatame.", "Atleta vestindo uma rash guard Ryū"],
+  Fitness: ["fitness-editorial.webp", "Conjuntos para o treino na academia.", "Modelo vestindo o Conjunto Preto Canelado"],
+  Lifestyle: ["lifestyle-editorial.webp", "Camisetas e peças para o dia a dia fora do tatame.", "Frente e costas da Camiseta Oversized Miziara Clássica Dragon"],
 } as const;
 
 export function CatalogPage({ section, collection, onProduct }: {
@@ -42,10 +42,10 @@ export function CatalogPage({ section, collection, onProduct }: {
 
   return (
     <>
-      <section className={`catalog-heading editorial-heading${image ? " editorial-heading--photo" : ""}`} aria-labelledby="catalog-title">
+      <section className="catalog-heading editorial-heading" data-category={section} aria-labelledby="catalog-title">
         {image && (
           <div className="editorial-art">
-            <img src={media + image} alt={collection?.alt ?? art?.[3] ?? ""} style={{ objectPosition: art?.[2] }} fetchPriority="high" />
+            <img src={media + image} alt={collection?.alt ?? art?.[2] ?? ""} fetchPriority="high" />
           </div>
         )}
         <div className="shell editorial-heading-copy">
@@ -69,11 +69,14 @@ export function CatalogPage({ section, collection, onProduct }: {
           </label>
           <label className="catalog-order">
             <span>Ordenar por</span>
-            <select value={order} onChange={(event) => setOrder(event.target.value)}>
-              <option value="featured">Destaques</option>
-              <option value="low">Menor preço</option>
-              <option value="high">Maior preço</option>
-            </select>
+            <span className="catalog-order-control">
+              <select value={order} onChange={(event) => setOrder(event.target.value)}>
+                <option value="featured">Destaques</option>
+                <option value="low">Menor preço</option>
+                <option value="high">Maior preço</option>
+              </select>
+              <ChevronDown className="catalog-order-arrow" size={15} aria-hidden="true" />
+            </span>
           </label>
         </div>
         <div className="catalog-filters">

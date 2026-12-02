@@ -1,41 +1,27 @@
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { useInView } from "motion/react";
 import { useRef, type MouseEvent } from "react";
 import { media, type Category } from "./catalog";
+import { ArrowRevealButton, StaggeredTextLink } from "./WelcomeActions";
 import "./welcome.css";
 
-const emblemDepth = [-10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10];
-
 function BrandStory() {
-  const stage = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: stage, offset: ["start 94%", "center 45%"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 115, damping: 30, mass: 0.7, skipInitialAnimation: true });
-  const rotateY = useTransform(progress, [0, 0.68, 1], [-34, -6, 0]);
-  const rotateX = useTransform(progress, [0, 1], [11, 0]);
-  const lift = useTransform(progress, [0, 1], [12, 0]);
-  const sheenX = useTransform(progress, [0, 1], ["-68%", "68%"]);
-  const sheenOpacity = useTransform(progress, [0.15, 0.55, 0.9], [0, 0.7, 0]);
+  const patch = useRef<HTMLDivElement>(null);
+  const patchInView = useInView(patch, { once: true, amount: 0.65 });
+
   return (
     <section className="brand-story" id="a-marca" aria-labelledby="brand-story-title">
       <div className="shell brand-story-inner">
-        <div ref={stage} className="emblem-stage" aria-hidden="true">
-          <div className="emblem-orbit" />
-          <motion.div
-            className="emblem-object"
-            style={reduced ? undefined : { rotateX, rotateY, y: lift }}
-          >
-            {emblemDepth.map((depth) => (
-              <span className="emblem-edge" key={depth} style={{ transform: `translateZ(${depth}px)` }} />
-            ))}
-            <span className="emblem-face">
+        <div className="emblem-stage">
+          <div ref={patch} className="emblem-face" data-lit={patchInView} role="img" aria-label="Emblema Miziara Fightwear bordado em dourado sobre um patch preto">
+            <span className="emblem-embroidery" aria-hidden="true">
               <span className="emblem-mark" />
-              {!reduced && <motion.span className="emblem-sheen" style={{ x: sheenX, opacity: sheenOpacity }} />}
             </span>
-          </motion.div>
+            <span className="emblem-sweep" aria-hidden="true" />
+          </div>
         </div>
         <div className="story-copy">
           <p className="kicker"><span /> A Miziara</p>
-          <h2 className="display" id="brand-story-title">Feita para quem<br />vive o esporte.</h2>
+          <h2 className="display" id="brand-story-title">Feita para quem vive o esporte.</h2>
           <p>Do jiu-jítsu ao fitness, a Miziara veste quem faz do treino parte do dia a dia. São peças para o tatame, para a academia e para o que vem depois.</p>
           <a className="text-link" href="#vitrine">Explorar a vitrine</a>
         </div>
@@ -65,12 +51,8 @@ export function Welcome({ onShop, onCollection }: {
             <h1 className="display welcome-title" id="welcome-title">O caminho<br />do dragão<span>.</span></h1>
             <p className="welcome-description">A estampa da Ryū em uma rash guard para o tatame.</p>
             <div className="welcome-actions">
-              <button className="button button-gold" type="button" onClick={() => onCollection("ryu")}>
-                Ver a peça
-              </button>
-              <a className="text-link" href="#vitrine" onClick={(event) => onShop(event, "Todos")}>
-                Ir para a vitrine
-              </a>
+              <ArrowRevealButton label="Ver a peça" onClick={() => onCollection("ryu")} />
+              <StaggeredTextLink label="Ir para a vitrine" href="#vitrine" onClick={(event) => onShop(event, "Todos")} />
             </div>
           </div>
           <a className="welcome-scroll" href="#a-marca">Conheça a Miziara<span aria-hidden="true" /></a>

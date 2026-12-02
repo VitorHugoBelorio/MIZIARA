@@ -1,4 +1,4 @@
-import { Minus, Plus, Search, ShoppingBag, X } from "lucide-react";
+import { Minus, Plus, Search, ShoppingBag, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
   catalogUrl, featuredProducts, formatPrice, matchesProduct, media, navigation, products,
@@ -13,7 +13,7 @@ function ProductDetails({ product, onAdd }: { product: Product; onAdd: (product:
   const [photo, setPhoto] = useState(0);
   return (
     <div className="details">
-      <div>
+      <div className="details-gallery">
         <div className="details-image">
           <img key={photo} src={media + product.photos[photo]} alt={`${product.name}, foto ${photo + 1} de ${product.photos.length}`} width="740" height="820" />
         </div>
@@ -81,9 +81,10 @@ function SearchPanel({ onProduct }: { onProduct: (product: Product) => void }) {
   );
 }
 
-function BagPanel({ bag, onQuantityChange, onClose, isCatalog }: {
+function BagPanel({ bag, onQuantityChange, onRemove, onClose, isCatalog }: {
   bag: BagLine[];
   onQuantityChange: (id: string, increment: number) => void;
+  onRemove: (id: string) => void;
   onClose: () => void;
   isCatalog: boolean;
 }) {
@@ -109,10 +110,15 @@ function BagPanel({ bag, onQuantityChange, onClose, isCatalog }: {
             <div>
               <strong>{product.name}</strong>
               <p>Tamanho {size}</p>
-              <div className="quantity" role="group" aria-label={`Quantidade de ${product.name}, tamanho ${size}`}>
-                <button type="button" aria-label="Diminuir quantidade" onClick={() => onQuantityChange(id, -1)}><Minus size={16} /></button>
-                <output aria-live="polite">{quantity}</output>
-                <button type="button" aria-label="Aumentar quantidade" onClick={() => onQuantityChange(id, 1)}><Plus size={16} /></button>
+              <div className="bag-line-actions">
+                <div className="quantity" role="group" aria-label={`Quantidade de ${product.name}, tamanho ${size}`}>
+                  <button type="button" aria-label="Diminuir quantidade" disabled={quantity <= 1} onClick={() => onQuantityChange(id, -1)}><Minus size={16} /></button>
+                  <output aria-live="polite">{quantity}</output>
+                  <button type="button" aria-label="Aumentar quantidade" onClick={() => onQuantityChange(id, 1)}><Plus size={16} /></button>
+                </div>
+                <button className="icon-button bag-remove" type="button" aria-label={`Remover ${product.name}, tamanho ${size}, da sacola`} onClick={() => onRemove(id)}>
+                  <Trash2 size={17} strokeWidth={1.6} aria-hidden="true" />
+                </button>
               </div>
             </div>
             <strong className="line-price">{formatPrice(product.price * quantity)}</strong>
@@ -129,7 +135,7 @@ function BagPanel({ bag, onQuantityChange, onClose, isCatalog }: {
 
 const panelTitles = { product: "Detalhes da peça", search: "Buscar produtos", bag: "Sua sacola", menu: "Menu" };
 
-export function StorePanel({ panel, open, bag, onClose, isCatalog, currentPath, onProduct, onAddToBag, onQuantityChange }: {
+export function StorePanel({ panel, open, bag, onClose, isCatalog, currentPath, onProduct, onAddToBag, onQuantityChange, onRemoveBagLine }: {
   panel: Panel;
   open: boolean;
   bag: BagLine[];
@@ -139,6 +145,7 @@ export function StorePanel({ panel, open, bag, onClose, isCatalog, currentPath, 
   onProduct: (product: Product) => void;
   onAddToBag: (product: Product, size: string) => void;
   onQuantityChange: (id: string, increment: number) => void;
+  onRemoveBagLine: (id: string) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -170,7 +177,10 @@ export function StorePanel({ panel, open, bag, onClose, isCatalog, currentPath, 
         </header>
         {panel.kind === "product" && <ProductDetails key={open ? panelKey : "closed"} product={panel.product} onAdd={onAddToBag} />}
         {panel.kind === "search" && <SearchPanel key={String(open)} onProduct={onProduct} />}
-        {panel.kind === "bag" && <BagPanel bag={bag} onQuantityChange={onQuantityChange} onClose={onClose} isCatalog={isCatalog} />}
+        {panel.kind === "bag" && <BagPanel bag={bag} onQuantityChange={onQuantityChange} onRemove={(id) => {
+          onRemoveBagLine(id);
+          title.current?.focus({ preventScroll: true });
+        }} onClose={onClose} isCatalog={isCatalog} />}
         {panel.kind === "menu" && (
           <nav className="panel-body mobile-nav" aria-label="Navegação principal">
             {navigation.map(({ label, href }) => (
